@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Catalog{% endblock %}
+{% block content %}
+<h1>Book catalog</h1>
+
+<form method="get" class="filters">
+  <input class="input" type="search" name="q" value="{{ q }}" placeholder="Search title, author or ISBN" aria-label="Search">
+  <select class="input" name="status" aria-label="Status">
+    <option value="">Any status</option>
+    {% for value, label in status_choices %}<option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <select class="input" name="category" aria-label="Category">
+    <option value="">Any category</option>
+    {% for value, label in category_choices %}<option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <select class="input" name="listing_type" aria-label="Lend or swap">
+    <option value="">Lend or swap</option>
+    {% for value, label in listing_choices %}<option value="{{ value }}" {% if value == listing_type %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="btn" type="submit">Filter</button>
+  <a class="btn btn-outline" href="{% url 'books:catalog' %}">Reset</a>
+</form>
+
+{% if page_obj.object_list %}
+  <div class="grid">
+    {% for book in page_obj.object_list %}{% include "partials/_book_card.html" %}{% endfor %}
+  </div>
+{% else %}
+  <p class="empty">No books match your search.</p>
+{% endif %}
+
+{% include "partials/_pagination.html" %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Share the books. Ace the exams.</h1>
+  <p>A peer-to-peer hub where postgraduate residents lend or swap textbooks, reference manuals and exam guides.</p>
+  <p>
+    <a class="btn" href="{% url 'books:catalog' %}">Browse the catalog</a>
+    {% if user.is_authenticated %}
+      <a class="btn btn-outline" href="{% url 'books:create' %}">List a book</a>
+    {% else %}
+      <a class="btn btn-outline" href="{% url 'accounts:signup' %}">Join the hub</a>
+    {% endif %}
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat"><strong>{{ stats.books }}</strong><span>Books listed</span></div>
+  <div class="stat"><strong>{{ stats.available }}</strong><span>Available now</span></div>
+  <div class="stat"><strong>{{ stats.members }}</strong><span>Members</span></div>
+</section>
+
+<section>
+  <h2>Latest available books</h2>
+  {% if latest %}
+    <div class="grid">
+      {% for book in latest %}{% include "partials/_book_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No available books yet. Be the first to <a href="{% url 'books:create' %}">list one</a>!</p>
+  {% endif %}
+</section>
+
+<section class="how">
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Sign up</strong> and add a profile photo.</li>
+    <li><strong>List</strong> a book you can lend or swap.</li>
+    <li><strong>Request</strong> a book — the owner approves and it shows as Reserved.</li>
+  </ol>
+</section>
+{% endblock %}
