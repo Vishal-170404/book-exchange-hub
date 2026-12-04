@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My Books{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>My listings</h1>
+  <a class="btn" href="{% url 'books:create' %}">+ List a book</a>
+</div>
+{% if page_obj.object_list %}
+  <table class="table">
+    <thead><tr><th>Title</th><th>Status</th><th>Type</th><th>Requests</th><th></th></tr></thead>
+    <tbody>
+    {% for book in page_obj.object_list %}
+      <tr>
+        <td><a href="{{ book.get_absolute_url }}">{{ book.title }}</a><div class="muted small">{{ book.author }}</div></td>
+        <td>{% include "partials/_status_badge.html" %}</td>
+        <td>{{ book.get_listing_type_display }}</td>
+        <td>{{ book.requests.count }}</td>
+        <td class="row-actions">
+          <a href="{% url 'books:update' book.pk %}">Edit</a>
+          <a href="{% url 'books:delete' book.pk %}" class="danger-link">Delete</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="empty">You have not listed any books yet.</p>
+{% endif %}
+{% include "partials/_pagination.html" %}
+{% endblock %}

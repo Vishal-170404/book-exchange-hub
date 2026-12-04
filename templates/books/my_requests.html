@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Requests{% endblock %}
+{% block content %}
+<h1>My requests</h1>
+{% if page_obj.object_list %}
+  <table class="table">
+    <thead><tr><th>Book</th><th>Owner</th><th>Days</th><th>Status</th><th>Sent</th></tr></thead>
+    <tbody>
+    {% for r in page_obj.object_list %}
+      <tr>
+        <td><a href="{{ r.book.get_absolute_url }}">{{ r.book.title }}</a></td>
+        <td>{{ r.book.owner.username }}</td>
+        <td>{{ r.duration_days }}</td>
+        <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+        <td>{{ r.created_at|date:"d M Y" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="empty">You have not requested any books yet. <a href="{% url 'books:catalog' %}">Browse the catalog</a>.</p>
+{% endif %}
+{% include "partials/_pagination.html" %}
+{% endblock %}

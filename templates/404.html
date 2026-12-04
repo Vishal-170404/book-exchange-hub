@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<section class="card form-card narrow">
+  <h1>404 – Page not found</h1>
+  <p>The page or book you are looking for does not exist (it may have been deleted).</p>
+  <a class="btn" href="{% url 'books:catalog' %}">Back to catalog</a>
+</section>
+{% endblock %}
