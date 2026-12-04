@@ -1,0 +1,1 @@
+{% if person.profile.avatar %}<img class="avatar avatar-{{ size|default:'md' }}" src="{{ person.profile.avatar.url }}" alt="{{ person.username }}'s avatar">{% else %}<span class="avatar avatar-{{ size|default:'md' }} avatar-fallback" aria-hidden="true">{{ person.username|slice:":1"|upper }}</span>{% endif %}
