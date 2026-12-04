@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="card form-card narrow profile">
+  {% include "partials/_avatar.html" with person=user size="xl" %}
+  <h1>{{ user.get_full_name|default:user.username }}</h1>
+  <p class="muted">@{{ user.username }} · {{ user.email }}</p>
+  <p>{{ user.profile.bio|default:"No bio yet." }}</p>
+  <div class="stats">
+    <div class="stat"><strong>{{ listing_count }}</strong><span>Listings</span></div>
+    <div class="stat"><strong>{{ request_count }}</strong><span>My requests</span></div>
+    <div class="stat"><strong>{{ incoming_count }}</strong><span>Pending for me</span></div>
+  </div>
+  <a class="btn" href="{% url 'accounts:profile_edit' %}">Edit profile &amp; photo</a>
+</section>
+{% endblock %}

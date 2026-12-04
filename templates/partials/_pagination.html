@@ -1,0 +1,24 @@
+{% if page_obj.paginator.count > 0 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if page_obj.has_previous %}
+    <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" rel="prev">&laquo; Previous</a>
+  {% else %}
+    <span class="disabled">&laquo; Previous</span>
+  {% endif %}
+
+  {% for n in page_obj.paginator.page_range %}
+    {% if n == page_obj.number %}
+      <span class="current" aria-current="page">{{ n }}</span>
+    {% else %}
+      <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ n }}">{{ n }}</a>
+    {% endif %}
+  {% endfor %}
+
+  {% if page_obj.has_next %}
+    <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}" rel="next">Next &raquo;</a>
+  {% else %}
+    <span class="disabled">Next &raquo;</span>
+  {% endif %}
+</nav>
+<p class="page-indicator">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} · showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }}</p>
+{% endif %}

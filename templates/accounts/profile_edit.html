@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<section class="card form-card narrow">
+  <h1>Edit profile</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% include "partials/_form_fields.html" with form=user_form %}
+    {% include "partials/_form_fields.html" with form=profile_form %}
+    <img id="avatar-preview" class="avatar avatar-lg" alt="New avatar preview" hidden>
+    <div class="actions">
+      <button class="btn" type="submit">Save changes</button>
+      <a class="btn btn-outline" href="{% url 'accounts:profile' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

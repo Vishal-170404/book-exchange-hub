@@ -1,0 +1,14 @@
+<article class="card book-card">
+  <div class="card-top">
+    {% include "partials/_status_badge.html" %}
+    <span class="tag">{{ book.get_listing_type_display }}</span>
+  </div>
+  <h3><a href="{{ book.get_absolute_url }}">{{ book.title }}</a></h3>
+  <p class="muted">by {{ book.author }}</p>
+  <p class="meta">{{ book.get_category_display }} · Edition {{ book.edition }} · {{ book.copies }} cop{{ book.copies|pluralize:"y,ies" }}</p>
+  <div class="card-bottom">
+    {% include "partials/_avatar.html" with person=book.owner size="sm" %}
+    <span class="muted small">{{ book.owner.username }}</span>
+    <a class="btn btn-small btn-outline" href="{{ book.get_absolute_url }}">View</a>
+  </div>
+</article>

@@ -1,0 +1,55 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} · Book Exchange Hub</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="{% url 'books:home' %}">📚 Book Exchange Hub</a>
+      <ul class="nav-links">
+        <li><a href="{% url 'books:catalog' %}" class="{% if request.resolver_match.url_name == 'catalog' %}active{% endif %}">Catalog</a></li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'books:create' %}" class="{% if request.resolver_match.url_name == 'create' %}active{% endif %}">List a Book</a></li>
+          <li><a href="{% url 'books:my_books' %}" class="{% if request.resolver_match.url_name == 'my_books' %}active{% endif %}">My Books</a></li>
+          <li><a href="{% url 'books:my_requests' %}" class="{% if request.resolver_match.url_name == 'my_requests' %}active{% endif %}">My Requests</a></li>
+          <li class="nav-user">
+            <a href="{% url 'accounts:profile' %}">
+              {% include "partials/_avatar.html" with person=user size="sm" %}
+              <span>{{ user.username }}</span>
+            </a>
+          </li>
+          <li>
+            <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
+              {% csrf_token %}
+              <button type="submit" class="linklike">Logout</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'accounts:login' %}">Login</a></li>
+          <li><a href="{% url 'accounts:signup' %}" class="btn btn-small">Sign up</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <div class="messages" role="status">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Community Library &amp; Book Exchange Hub · Peer-to-peer academic resource sharing</div>
+  </footer>
+  <script src="{% static 'js/validation.js' %}"></script>
+</body>
+</html>
